@@ -1,0 +1,24 @@
+"use client";
+import { useState } from "react";
+const products = [
+ {id:1,name:"Essential Heavyweight Tee",type:"CORE COLLECTION",price:1299,old:1599,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",tag:"BESTSELLER"},
+ {id:2,name:"Relaxed Utility Overshirt",type:"EVERYDAY LAYERS",price:2499,old:2999,img:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85",tag:"NEW"},
+ {id:3,name:"Classic Straight Cargo",type:"STREET ESSENTIALS",price:2199,old:2699,img:"https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85",tag:""},
+ {id:4,name:"Minimal Logo Hoodie",type:"CORE COLLECTION",price:2799,old:3499,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",tag:"LIMITED"}
+];
+export default function Home(){
+ const [cart,setCart]=useState<number[]>([]); const [menu,setMenu]=useState(false); const [notice,setNotice]=useState("");
+ const add=(id:number)=>{setCart([...cart,id]);setNotice("Added to your bag");setTimeout(()=>setNotice(""),1800)};
+ return <main>
+  <div className="announcement">COMPLIMENTARY SHIPPING ON ORDERS OVER ₹2,499 <span>—</span> MADE FOR EVERYDAY</div>
+  <header><button className="hamb" onClick={()=>setMenu(!menu)}>☰</button><nav><a href="#shop">SHOP</a><a href="#story">OUR STORY</a><a href="#journal">JOURNAL</a></nav><a className="logo" href="#">LUXIE<span>®</span></a><div className="right"><a href="#search">SEARCH</a><button onClick={()=>setNotice("Your bag has "+cart.length+" item(s)")}>BAG ({cart.length})</button></div>{menu&&<div className="mobilemenu"><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#journal">Journal</a></div>}</header>
+  <section className="hero"><div className="heroimg"></div><div className="hero-copy"><p className="eyebrow">THE NEW EVERYDAY</p><h1>Less noise.<br/><em>More style.</em></h1><p>Thoughtfully made essentials. Built to move with you, made to last beyond the moment.</p><a className="cta" href="#shop">EXPLORE THE COLLECTION <span>↗</span></a></div><div className="hero-bottom"><span>01 / 03 — THE CORE EDIT</span><span>DESIGNED IN INDIA · MADE FOR EVERYWHERE</span></div></section>
+  <section className="intro" id="story"><p className="eyebrow">A BETTER KIND OF BASIC</p><h2>Quiet confidence.<br/><em>Every single day.</em></h2><p>We believe your wardrobe should work harder, feel better, and say more by doing less. Considered silhouettes, elevated fabrics, and the details that matter.</p></section>
+  <section className="shop" id="shop"><div className="sectionhead"><div><p className="eyebrow">CURATED FOR YOU</p><h2>The <em>essentials.</em></h2></div><a href="#all">VIEW ALL PRODUCTS ↗</a></div><div className="products">{products.map(p=><article className="product" key={p.id}><div className="product-img"><img src={p.img} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}<button className="quick" onClick={()=>add(p.id)}>＋ ADD TO BAG</button></div><div className="product-info"><div><p>{p.type}</p><h3>{p.name}</h3></div><strong>₹{p.price.toLocaleString("en-IN")}</strong></div><small className="old">₹{p.old.toLocaleString("en-IN")}</small></article>)}</div></section>
+  <section className="campaign" id="journal"><div className="campaign-image"></div><div className="campaign-copy"><p className="eyebrow">THE LUXIE APPROACH</p><h2>Wear less.<br/><em>Choose better.</em></h2><p>Good style isn't loud. It's a feeling — the perfect fit, a fabric that gets better with time, and pieces you'll reach for again and again.</p><a className="cta dark" href="#shop">FIND YOUR EVERYDAY ↗</a></div></section>
+  <section className="values"><div><span>01</span><h3>Considered design</h3><p>Clean lines. Timeless forms. No unnecessary noise.</p></div><div><span>02</span><h3>Better materials</h3><p>Comfort-first fabrics selected for life in motion.</p></div><div><span>03</span><h3>Made to repeat</h3><p>Pieces you love wearing, season after season.</p></div></section>
+  <section className="newsletter"><p className="eyebrow">STAY IN THE LOOP</p><h2>Good things, <em>occasionally.</em></h2><p>New drops, thoughtful stories, and 10% off your first order.</p><form onSubmit={e=>{e.preventDefault();setNotice("Thanks for joining the LUXIE list!")}}><input type="email" placeholder="Your email address" required/><button>JOIN US ↗</button></form></section>
+  <footer><div className="footer-top"><a className="logo" href="#">LUXIE<span>®</span></a><p>LESS NOISE. MORE STYLE.</p><div><a href="#shop">SHOP</a><a href="#story">OUR STORY</a><a href="#journal">CONTACT</a></div></div><div className="footer-bottom"><span>© 2026 LUXIE. MADE WITH INTENTION.</span><span>INDIA · ₹ INR</span><span>INSTAGRAM ↗ &nbsp; TERMS &nbsp; PRIVACY</span></div></footer>
+  {notice&&<div className="toast">{notice}</div>}
+ </main>
+}
